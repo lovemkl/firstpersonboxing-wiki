@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: messages.home.meta.title,
     description: messages.home.meta.description,
-    alternates: { canonical: locale === "en" ? "/" : `/${locale}`, languages: { ...Object.fromEntries(routing.locales.map((loc) => [loc, loc === "en" ? "/" : `/${loc}`])), "x-default": "/" } },
+    alternates: { canonical: "/", languages: { en: "/", "x-default": "/" } },,
     openGraph: { title: messages.home.meta.title, description: messages.home.meta.description, url: siteUrl, images: [`${siteUrl}/images/hero.webp`] },
   };
 }
@@ -27,7 +27,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
   const messages = (await getMessages({ locale })) as Messages;
   const navGroups = getDynamicNavigation(loc);
   const webSite = { "@context": "https://schema.org", "@type": "WebSite", name: "First Person Boxing Games", url: siteUrl, description: messages.home.meta.description };
-  const videoGame = { "@context": "https://schema.org", "@type": "VideoGame", name: "First Person Boxing", description: "First person boxing games put you inside the gloves — realistic sims like Shuruka Boxing, life-sim journeys like Rising Spirit, arcade classics like Beast Boxing Turbo and full-contact VR boxing, ranked and guided on this fan hub.", genre: ["Sports", "Fighting", "VR"], gamePlatform: ["PC", "VR"], playMode: "SinglePlayer", applicationCategory: "Game", publisher: { "@type": "Organization", name: "Indie Studios" }, url: siteUrl, image: `${siteUrl}/images/hero.webp` };
+  const videoGame = { "@context": "https://schema.org", "@type": "VideoGame", name: "First Person Boxing", description: "First person boxing games put you inside the gloves — realistic sims like Shuruka Boxing, life-sim journeys like Rising Spirit, arcade classics like Beast Boxing Turbo and full-contact VR boxing, ranked and guided on this fan hub.", genre: ["Sports", "Fighting", "VR"], gamePlatform: ["PC", "VR", "Roblox"], playMode: "SinglePlayer", applicationCategory: "Game", publisher: { "@type": "Organization", name: "Indie Studios" }, url: siteUrl, image: `${siteUrl}/images/hero.webp` };
   const faqData = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: messages.home.faq.items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
 
   // 动态加载所有 content 目录下的文章

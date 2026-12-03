@@ -32,7 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: "Fan hub for first person boxing games — every PC and VR title ranked, from Shuruka Boxing to Rising Spirit and the best VR boxing sims.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "First Person Boxing Games", images: [{ url: image }] },
     twitter: { card: "summary_large_image", images: [image] },
-    alternates: { canonical: siteUrl, languages: { en: siteUrl, es: siteUrl + "/es", pt: siteUrl + "/pt", de: siteUrl + "/de", "x-default": siteUrl } },
+    alternates: { canonical: siteUrl, languages: { en: siteUrl, "x-default": siteUrl } },
+    icons: { icon: [{ url: "/favicon.ico" }, { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }, { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" }], apple: "/apple-touch-icon.png" },
+    manifest: "/manifest.json",
   };
 }
 
