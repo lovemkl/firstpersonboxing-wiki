@@ -17,9 +17,6 @@ type Messages = typeof en;
 
 function languageAlternates(pathname: string) {
   return { en: pathname, "x-default": pathname };
-}${pathname}`]));
-  langs["x-default"] = routing.defaultLocale === "en" ? pathname : `/${routing.defaultLocale}${pathname}`;
-  return langs;
 }
 
 export async function generateStaticParams() {
