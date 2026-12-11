@@ -30,7 +30,7 @@ export default function HomePageClient({ home, locale, articles, recentArticles 
   const YOUTUBE_VIDEO_ID = "SOEcIYyvfDo";
 
   return (
-    <div className="space-y-16">
+    <div className="min-w-0 space-y-16">
       {/* Hero Section — full-bleed ringside spotlight backdrop */}
       <section className="relative overflow-hidden rounded-lg border border-[hsl(355_84%_55%/0.4)] px-4 py-14 text-center shadow-[0_0_50px_hsl(355_82%_50%/0.16)] sm:py-20">
         <div className="absolute inset-0 -z-10">
